@@ -1274,5 +1274,11 @@
     "Keyingi savol": "Next question",
     "Imtihondan o'tdingiz.": "You passed the exam.",
     "Imtihondan o'tmadingiz.": "You did not pass the exam.",
-    "Javob berilmagan.": "Not answered."
+    "Javob berilmagan.": "Not answered.",
+    "Statistika": "Statistics",
+    "Hali natija yo'q.": "No results yet.",
+    "Javoblar: :total ta. To'g'ri: :right, xato: :wrong (:percent%).": "Answers: :total. Correct: :right, wrong: :wrong (:percent%).",
+    "Imtihonlar": "Exams",
+    "Statistika butunlay o'chiriladi. Davom etasizmi?": "All statistics will be deleted. Continue?",
+    "Statistikani nollash": "Reset statistics"
 }

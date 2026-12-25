@@ -1319,5 +1319,11 @@
     "Keyingi savol": "Следующий вопрос",
     "Imtihondan o'tdingiz.": "Экзамен сдан.",
     "Imtihondan o'tmadingiz.": "Экзамен не сдан.",
-    "Javob berilmagan.": "Нет ответа."
+    "Javob berilmagan.": "Нет ответа.",
+    "Statistika": "Статистика",
+    "Hali natija yo'q.": "Результатов пока нет.",
+    "Javoblar: :total ta. To'g'ri: :right, xato: :wrong (:percent%).": "Ответов: :total. Верных: :right, ошибок: :wrong (:percent%).",
+    "Imtihonlar": "Экзамены",
+    "Statistika butunlay o'chiriladi. Davom etasizmi?": "Статистика будет полностью удалена. Продолжить?",
+    "Statistikani nollash": "Обнулить статистику"
 }

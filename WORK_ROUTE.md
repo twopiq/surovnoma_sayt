@@ -23,6 +23,7 @@ Fayl: `resources/views/partials/breadcrumbs.blade.php` (`layouts/app.blade.php:3
 
 ## Bajarilganlar jurnali
 - [x] **(2026-12-25)** **"Avtotest" bo'limi (vaqtinchalik)** — "Ingliz tili" kabi: faqat `users.can_access_avtotest` akkauntiga. Imtihon (20 savol, 25 daqiqa, 18 ta to'g'ri), biletlar, mavzular; urinish sessiyada, jadval yo'q. Baza repoga kirmaydi (repo ochiq, `storage/app/private/avtotest`). Serverda: `php artisan migrate --force`, `php artisan avtotest:import <twopiq/my_avtotest>/data`, `php artisan avtotest:access {login}`. Test: `AvtotestTest`.
+  - Statistika (javoblar, mavzular, imtihonlar; nollash tugmasi) `storage/app/private/avtotest-stats/` da. Raqamlar mashqda to'g'ri/xato rangida.
   - **Olib tashlash:** `migrate:rollback` o'rniga avval `storage/app/private/avtotest` papkasini o'chiring, so'ng commitni `git revert` qiling (ustun bazada qolsa zarar qilmaydi).
 <!-- 2026-10-08: fayl yaratildi. -->
 - [x] **(2026-11-18)** Sinov murojaatlarini tozalash uchun `php artisan tickets:purge-all`: barcha murojaatlarni izohlar, fayllar (diskdan ham), holat tarixi, biriktirishlar, qaytarish so'rovlari, dinamik maydon qiymatlari va murojaat bildirishnomalari bilan o'chiradi. Foydalanuvchilar, bo'limlar, kategoriyalar, SLA va sozlamalar qoladi; audit jurnali saqlanadi; ID raqamlari qayta boshlanmaydi (eski Telegram tugmalari yangi murojaatga tushmasin). O'chirishdan oldin sonlarni ko'rsatib tasdiq so'raydi va zahira nusxa oladi (`--no-backup`, `--force`). SQLite'da oxirida VACUUM. Test: `PurgeTicketsCommandTest`.

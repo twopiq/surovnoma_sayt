@@ -19,6 +19,7 @@
         <div class="avt">
             <header>
                 <a class="brand" href="{{ route('avtotest.index') }}">{{ __('Avtotest') }}</a>
+                <a href="{{ route('avtotest.stats') }}">{{ __('Statistika') }}</a>
                 <x-locale-switcher compact />
                 <x-theme-toggle />
             </header>

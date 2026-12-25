@@ -108,6 +108,8 @@ Route::middleware(['auth', 'approved'])->group(function () {
         Route::get('/attempt', [AvtotestController::class, 'attempt'])->name('attempt');
         Route::post('/attempt', [AvtotestController::class, 'answer'])->name('answer');
         Route::get('/result', [AvtotestController::class, 'result'])->name('result');
+        Route::get('/stats', [AvtotestController::class, 'statistics'])->name('stats');
+        Route::delete('/stats', [AvtotestController::class, 'resetStatistics'])->name('stats.reset');
         Route::get('/images/{name}', [AvtotestController::class, 'image'])->where('name', '[A-Za-z0-9._-]+\.jpg')->name('image');
     });
 

@@ -12,7 +12,7 @@
 
     <nav class="numbers">
         @foreach ($state['ids'] as $index => $id)
-            <a href="{{ route('avtotest.attempt', ['q' => $index + 1]) }}" @class(['done' => isset($state['answers'][$id]), 'current' => $index + 1 === $number])>{{ $index + 1 }}</a>
+            <a href="{{ route('avtotest.attempt', ['q' => $index + 1]) }}" @class([$marks[$id] ?? '', 'current' => $index + 1 === $number])>{{ $index + 1 }}</a>
         @endforeach
     </nav>
 

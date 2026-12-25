@@ -100,6 +100,38 @@ class AvtotestTest extends TestCase
         $this->get(route('avtotest.attempt', ['q' => 1]))->assertOk()->assertSee('Sababi shu')->assertSee('Izoh matni');
     }
 
+    public function test_numbers_show_wrong_answers_and_statistics_can_be_reset(): void
+    {
+        $this->bank(3);
+        $user = $this->user();
+        $this->actingAs($user);
+        $this->post(route('avtotest.start'), ['mode' => 'topic', 'value' => 's-0']);
+        $this->post(route('avtotest.answer'), ['q' => 1, 'choice' => 1]);
+        $this->post(route('avtotest.answer'), ['q' => 2, 'choice' => 0]);
+
+        $this->get(route('avtotest.attempt', ['q' => 2]))->assertSee('class="wrong"', false)->assertSee('class="right current"', false);
+        $this->get(route('avtotest.stats'))->assertOk()->assertSee("To'g'ri: 1, xato: 1")->assertSee("Yo'l belgilari");
+
+        $this->delete(route('avtotest.stats.reset'))->assertRedirect(route('avtotest.stats'));
+        $this->get(route('avtotest.stats'))->assertSee("Hali natija yo'q.");
+    }
+
+    public function test_exam_is_recorded_once(): void
+    {
+        $this->bank();
+        $this->actingAs($this->user());
+        $this->post(route('avtotest.start'), ['mode' => 'exam']);
+        $this->post(route('avtotest.answer'), ['q' => 1, 'choice' => 1]);
+        // Imtihonda xato javob rangi bilan oshkor qilinmaydi.
+        $this->get(route('avtotest.attempt'))->assertDontSee('class="wrong', false)->assertSee('class="done"', false);
+
+        $this->travel(26)->minutes();
+        $this->get(route('avtotest.result'));
+        $this->get(route('avtotest.result'));
+
+        $this->assertCount(1, app(\App\Support\AvtotestStats::class)->get($this->user()->id)['exams']);
+    }
+
     public function test_import_checks_the_bank_and_access_command_grants(): void
     {
         $folder = sys_get_temp_dir().'/avtotest-'.uniqid();
