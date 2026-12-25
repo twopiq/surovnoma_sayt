@@ -40,6 +40,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'approved' => \App\Http\Middleware\EnsureUserIsApproved::class,
+            'avtotest' => \App\Http\Middleware\EnsureAvtotestAccess::class,
             'english' => \App\Http\Middleware\EnsureEnglishAccess::class,
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,

@@ -63,6 +63,7 @@ class User extends Authenticatable implements HasLocalePreference
             'is_active' => 'boolean',
             'can_access_app_dashboard' => 'boolean',
             'can_access_english' => 'boolean',
+            'can_access_avtotest' => 'boolean',
             'availability_status' => AvailabilityStatus::class,
             'password' => 'hashed',
         ];
@@ -141,6 +142,12 @@ class User extends Authenticatable implements HasLocalePreference
     public function canAccessEnglish(): bool
     {
         return (bool) $this->can_access_english;
+    }
+
+    /** "Avtotest" bo'limi: ruxsat faqat `php artisan avtotest:access` orqali beriladi. */
+    public function canAccessAvtotest(): bool
+    {
+        return (bool) $this->can_access_avtotest;
     }
 
     public function currentExecutorWorkloadUnits(?int $exceptTicketId = null): int

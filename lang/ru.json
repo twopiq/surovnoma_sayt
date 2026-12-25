@@ -1306,5 +1306,18 @@
     "Telegram botga yuborilgan 6 xonali kodni kiriting. Kod :n daqiqa amal qiladi.": "Введите 6-значный код из Telegram-бота. Код действует :n мин.",
     "Telegram orqali": "Через Telegram",
     "Xatni yuborib bo'lmadi. Birozdan keyin urinib ko'ring yoki administratorga murojaat qiling.": "Не удалось отправить письмо. Попробуйте позже или обратитесь к администратору.",
-    "Yangi kod so'rash": "Запросить новый код"
+    "Yangi kod so'rash": "Запросить новый код",
+    "Avtotest": "Автотест",
+    "Savollar bazasi hali yuklanmagan.": "База вопросов ещё не загружена.",
+    "Imtihon": "Экзамен",
+    ":count ta savol, :minutes daqiqa, kamida :pass tasi to'g'ri bo'lishi kerak.": ":count вопросов, :minutes минут, нужно не менее :pass правильных ответов.",
+    "Imtihonni boshlash": "Начать экзамен",
+    "Davom ettirish": "Продолжить",
+    "Biletlar": "Билеты",
+    "Mavzular": "Темы",
+    "Natijani ko'rish": "Посмотреть результат",
+    "Keyingi savol": "Следующий вопрос",
+    "Imtihondan o'tdingiz.": "Экзамен сдан.",
+    "Imtihondan o'tmadingiz.": "Экзамен не сдан.",
+    "Javob berilmagan.": "Нет ответа."
 }

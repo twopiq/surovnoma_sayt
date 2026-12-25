@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\SystemController;
 use App\Http\Controllers\Admin\UserApprovalController;
 use App\Http\Controllers\AppHomeController;
 use App\Http\Controllers\AppDashboardController;
+use App\Http\Controllers\AvtotestController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EnglishController;
 use App\Http\Controllers\ExecutorTicketController;
@@ -98,6 +99,16 @@ Route::middleware(['auth', 'approved'])->group(function () {
         Route::post('/sets', [EnglishController::class, 'store'])->name('sets.store');
         Route::put('/sets/{set}', [EnglishController::class, 'update'])->whereNumber('set')->name('sets.update');
         Route::delete('/sets/{set}', [EnglishController::class, 'destroy'])->whereNumber('set')->name('sets.destroy');
+    });
+
+    // "Avtotest" (vaqtinchalik) — faqat ruxsat berilgan akkaunt (can_access_avtotest) uchun
+    Route::prefix('avtotest')->name('avtotest.')->middleware('avtotest')->group(function () {
+        Route::get('/', [AvtotestController::class, 'index'])->name('index');
+        Route::post('/start', [AvtotestController::class, 'start'])->name('start');
+        Route::get('/attempt', [AvtotestController::class, 'attempt'])->name('attempt');
+        Route::post('/attempt', [AvtotestController::class, 'answer'])->name('answer');
+        Route::get('/result', [AvtotestController::class, 'result'])->name('result');
+        Route::get('/images/{name}', [AvtotestController::class, 'image'])->where('name', '[A-Za-z0-9._-]+\.jpg')->name('image');
     });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

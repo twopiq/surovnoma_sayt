@@ -30,6 +30,15 @@
         'icon' => 'book',
     ]] : [];
 
+    if ($user?->canAccessAvtotest() ?? false) {
+        $englishItems[] = [
+            'label' => 'Avtotest',
+            'href' => route('avtotest.index'),
+            'active' => request()->routeIs('avtotest.*'),
+            'icon' => 'book',
+        ];
+    }
+
     if ($isAdmin) {
         // Dizayn tizimi: "Admin menyusi" — A varianti (guruhlangan yon menyu, ichki tablarsiz)
         $pendingUsersCount = \App\Models\User::query()->whereNull('approved_at')->where('is_active', true)->count();

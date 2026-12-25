@@ -1261,5 +1261,18 @@
     "Telegram botga yuborilgan 6 xonali kodni kiriting. Kod :n daqiqa amal qiladi.": "Enter the 6-digit code from the Telegram bot. The code is valid for :n minutes.",
     "Telegram orqali": "Via Telegram",
     "Xatni yuborib bo'lmadi. Birozdan keyin urinib ko'ring yoki administratorga murojaat qiling.": "The email could not be sent. Try again later or contact the administrator.",
-    "Yangi kod so'rash": "Request a new code"
+    "Yangi kod so'rash": "Request a new code",
+    "Avtotest": "Driving test",
+    "Savollar bazasi hali yuklanmagan.": "The question bank has not been loaded yet.",
+    "Imtihon": "Exam",
+    ":count ta savol, :minutes daqiqa, kamida :pass tasi to'g'ri bo'lishi kerak.": ":count questions, :minutes minutes, at least :pass must be correct.",
+    "Imtihonni boshlash": "Start the exam",
+    "Davom ettirish": "Continue",
+    "Biletlar": "Tickets",
+    "Mavzular": "Topics",
+    "Natijani ko'rish": "See the result",
+    "Keyingi savol": "Next question",
+    "Imtihondan o'tdingiz.": "You passed the exam.",
+    "Imtihondan o'tmadingiz.": "You did not pass the exam.",
+    "Javob berilmagan.": "Not answered."
 }
